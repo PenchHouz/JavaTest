@@ -19,6 +19,12 @@ public class BranchCompleteTest {
     public void attemptToMakeFriendTest() {
         // Implement your test cases
         // START YOUR CODE
+        assertEquals(BranchComplete.attemptToMakeFriend("42"), BranchComplete.Action.ABDUCT);
+        assertEquals(BranchComplete.attemptToMakeFriend("wolf"), BranchComplete.Action.PET);
+        assertEquals(BranchComplete.attemptToMakeFriend("ok"), BranchComplete.Action.SMILE);
+        assertEquals(BranchComplete.attemptToMakeFriend("null"), BranchComplete.Action.CRY);
+
+
 
         // END YOUR CODE
     }

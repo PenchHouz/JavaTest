@@ -25,7 +25,8 @@ public class StatementCompleteTest {
     public void sumAndMultiplyTest() {
         // Implement your test cases
         // START YOUR CODE
-
+        assertEquals(StatementComplete.sumAndMultiply(0),0);
+        assertEquals(StatementComplete.sumAndMultiply(2),6);
 
         // END YOUR CODE
     }

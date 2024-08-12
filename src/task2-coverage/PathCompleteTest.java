@@ -19,8 +19,15 @@ public class PathCompleteTest {
 	public void test() {
 		// Implement your test cases
 		// START YOUR CODE
+		assertEquals(PathComplete.findSomething(-1,0,0),1);
+		assertEquals(PathComplete.findSomething(1,0,0),1);
+		assertEquals(PathComplete.findSomething(-1,0,1),1);
+		assertEquals(PathComplete.findSomething(1,0,1),1);
+		assertEquals(PathComplete.findSomething(1,1,0),1);
+		assertEquals(PathComplete.findSomething(-1,1,0),1);
+		assertEquals(PathComplete.findSomething(1,1,1),1);
+		assertEquals(PathComplete.findSomething(-1,1,1),1);
 
-		
 		// END YOUR CODE
 	}
 }

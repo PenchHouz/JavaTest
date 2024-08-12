@@ -50,12 +50,51 @@ public class MarkCalculatorTest {
 	@Test(timeout = 1000, expected = ComponentOutOfRangeException.class)
 	public void testException() throws ComponentOutOfRangeException {
 		this.calculator.calculateMark(-1, 0, 0, 0, true, false);
+		//this.calculator.calculateMark(11, 0, 0, 0, true, false);
+		//this.calculator.calculateMark(0, -1, 0, 0, true, false);
+		//this.calculator.calculateMark(0, 11, 0, 0, true, false);
+		//this.calculator.calculateMark(0, 0, 11, 0, true, false);
+		//this.calculator.calculateMark(0, 0, -1, 0, true, false);
+		//this.calculator.calculateMark(0, 0, 0, -1, true, false);
+		//this.calculator.calculateMark(0, 0, 0, 101, true, false);
+
+
+	}
+	@Test(timeout = 1000, expected = ComponentOutOfRangeException.class)
+	public void testException1() throws ComponentOutOfRangeException {
+		this.calculator.calculateMark(0, -2, 3, 0, false, false);
 	}
 
-	/* EXAMPLE Test case 2 */
+		/* EXAMPLE Test case 2 */
 	@Test(timeout = 1000)
 	public void testGradeN() throws ComponentOutOfRangeException {
 		assertEquals(new MarkGrade(0, Grade.N), this.calculator.calculateMark(0, 0, 0, 0, true, false));
+		//Test :  if a student does not attend the final exam, they receive the grade NCN and their final mark is null
+		assertNull(this.calculator.calculateMark(0, 0, 0, 0, false, false).mark);
+		assertEquals(this.calculator.calculateMark(0, 0, 0, 0, false, false), new MarkGrade(null, Grade.NCN));
+		//Test : If all assessment items are redeemable on the final exam, the returned mark and grade will be the greater of the calculated overall grade, or the grade resulting from just the final exam.
+		assertEquals(this.calculator.calculateMark(0,0,0,80,true,true),new MarkGrade(80,Grade.HD));
+		assertEquals(this.calculator.calculateMark(10,10,10,40,true,true),new MarkGrade(64,Grade.C));
+		//Simple Test round
+		assertEquals(this.calculator.calculateMark(10,10,10,65,true,true),new MarkGrade(79,Grade.D));
+		assertEquals(this.calculator.calculateMark(10,10,10,66,true,true),new MarkGrade(80,Grade.HD));
+		assertEquals(this.calculator.calculateMark(10,10,9,65,true,true),new MarkGrade(78,Grade.D));
+		//Multiple test of float
+		assertEquals(this.calculator.calculateMark(10,9,9,71,true,true),new MarkGrade(80,Grade.HD));
+		assertEquals(this.calculator.calculateMark(10,10,10,100,true,true),new MarkGrade(100,Grade.HD));
+		assertEquals(this.calculator.calculateMark(0,0,0,0,true,true),new MarkGrade(0,Grade.N));
+
+		MarkGrade state= this.calculator.calculateMark(10,9,9,71,true,true);
+		state.mark=20;
+		assertEquals(state,new MarkGrade(20,Grade.HD));
+
+
+
+
+
+
+
+
 	}
 
 	//TODO: write other test cases
